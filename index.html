@@ -3,537 +3,143 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GovEx Phase 1 Deliverables Tracker</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            overflow: hidden;
-        }
-        .header {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            color: white;
-            padding: 30px;
-            text-align: center;
-        }
-        .header h1 { font-size: 28px; margin-bottom: 10px; }
-        .progress-section {
-            background: #f8f9fa;
-            padding: 20px 30px;
-            border-bottom: 1px solid #e9ecef;
-        }
-        .progress-bar {
-            height: 30px;
-            background: #e9ecef;
-            border-radius: 15px;
-            overflow: hidden;
-            margin-top: 10px;
-        }
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #28a745 0%, #20c997 100%);
-            border-radius: 15px;
-            transition: width 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            font-size: 14px;
-        }
-        .content { padding: 30px; }
-        .section {
-            margin-bottom: 30px;
-            border: 1px solid #e9ecef;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        .section-header {
-            background: #f8f9fa;
-            padding: 15px 20px;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .section-header h2 {
-            font-size: 18px;
-            color: #2c3e50;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .section-count {
-            background: #6c757d;
-            color: white;
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-        .section-count.complete { background: #28a745; }
-        .section-content { padding: 20px; }
-        .checkbox-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            padding: 15px;
-            border-bottom: 1px solid #f0f0f0;
-        }
-        .checkbox-item:last-child { border-bottom: none; }
-        .checkbox-item input[type="checkbox"] {
-            width: 22px;
-            height: 22px;
-            cursor: pointer;
-            margin-top: 2px;
-        }
-        .checkbox-item.checked { background: #e8f5e9; }
-        .checkbox-item.checked .item-text {
-            text-decoration: line-through;
-            opacity: 0.6;
-        }
-        .item-content { flex: 1; }
-        .item-text {
-            font-size: 15px;
-            color: #333;
-            line-height: 1.5;
-        }
-        .item-meta {
-            margin-top: 10px;
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .doc-input {
-            flex: 1;
-            min-width: 200px;
-            padding: 8px 12px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 13px;
-        }
-        .note-input {
-            width: 100%;
-            padding: 8px 12px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 13px;
-            margin-top: 8px;
-            resize: vertical;
-            min-height: 60px;
-        }
-        .acceptance-section {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 25px;
-            border-radius: 8px;
-            margin-top: 30px;
-        }
-        .acceptance-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.2);
-        }
-        .status-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: white;
-            border-top: 2px solid #e9ecef;
-            padding: 15px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
-        }
-        .btn {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 600;
-            margin-left: 10px;
-        }
-        .btn-primary { background: #667eea; color: white; }
-        .btn-secondary { background: #6c757d; color: white; }
-        .badge {
-            display: inline-block;
-            padding: 3px 8px;
-            border-radius: 4px;
-            font-size: 11px;
-            font-weight: bold;
-            margin-left: 8px;
-        }
-        .badge-required { background: #dc3545; color: white; }
-        .badge-optional { background: #6c757d; color: white; }
-        .timeline {
-            background: #fff3cd;
-            border: 1px solid #ffeaa7;
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 30px;
-        }
-        .risk-banner {
-            background: #f8d7da;
-            border: 2px solid #dc3545;
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 30px;
-            color: #721c24;
-        }
-    </style>
+    <title>GovEx Phase 1 Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>*{margin:0;padding:0;box-sizing:border-box}:root{--primary:#6366f1;--success:#10b981;--warning:#f59e0b;--dark:#1f2937;--gray:#6b7280;--light-gray:#f3f4f6;--border:#e5e7eb}body{font-family:'Inter',-apple-system,sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;padding:20px;line-height:1.6}.container{max-width:800px;margin:0 auto}.header-card{background:linear-gradient(135deg,#1e1b4b 0%,#312e81 50%,#4338ca 100%);border-radius:24px;padding:40px 30px;color:white;text-align:center;margin-bottom:24px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.4);position:relative;overflow:hidden}.header-card::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,0.1) 0%,transparent 60%);animation:pulse 4s ease-in-out infinite}@keyframes pulse{0%,100%{transform:scale(1);opacity:0.5}50%{transform:scale(1.1);opacity:0.8}}.header-content{position:relative;z-index:1}.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);padding:8px 16px;border-radius:100px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:20px;border:1px solid rgba(255,255,255,0.2)}.badge::before{content:'';width:8px;height:8px;background:var(--success);border-radius:50%;animation:blink 2s infinite}@keyframes blink{0%,100%{opacity:1}50%{opacity:0.5}}.header-card h1{font-size:32px;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}.header-card p{opacity:0.9;font-size:16px;max-width:400px;margin:0 auto}.progress-card{background:white;border-radius:20px;padding:28px;margin-bottom:24px;box-shadow:0 4px 20px rgba(0,0,0,0.08)}.progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.progress-title{font-weight:600;color:var(--dark);font-size:14px}.progress-percent{font-size:28px;font-weight:800;color:var(--primary)}.progress-bar-bg{height:12px;background:var(--light-gray);border-radius:100px;overflow:hidden}.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--primary) 0%,#8b5cf6 100%);border-radius:100px;transition:width 0.5s cubic-bezier(0.4,0,0.2,1);position:relative}.progress-bar-fill::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);animation:shimmer 2s infinite}@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}.progress-stats{display:flex;gap:24px;margin-top:20px;padding-top:20px;border-top:1px solid var(--border)}.stat{display:flex;flex-direction:column;gap:4px}.stat-value{font-size:24px;font-weight:700;color:var(--dark)}.stat-label{font-size:12px;color:var(--gray);font-weight:500}.alert{background:linear-gradient(135deg,#fef3c7 0%,#fde68a 100%);border:1px solid #f59e0b;border-radius:16px;padding:20px;margin-bottom:24px;display:flex;gap:16px;align-items:flex-start}.alert-icon{width:40px;height:40px;background:#f59e0b;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}.alert-content h3{font-size:14px;font-weight:700;color:#92400e;margin-bottom:4px}.alert-content p{font-size:13px;color:#a16207;line-height:1.5}.timeline-card{background:white;border-radius:20px;padding:24px;margin-bottom:24px;box-shadow:0 4px 20px rgba(0,0,0,0.08)}.timeline-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}.timeline-header h2{font-size:18px;font-weight:700;color:var(--dark)}.timeline{display:flex;flex-direction:column;gap:0}.timeline-item{display:flex;gap:16px;position:relative;padding-bottom:24px}.timeline-item:last-child{padding-bottom:0}.timeline-item:not(:last-child)::after{content:'';position:absolute;left:20px;top:40px;width:2px;height:calc(100% - 40px);background:var(--border)}.timeline-dot{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;position:relative;z-index:1}.timeline-item.active .timeline-dot{background:linear-gradient(135deg,var(--primary) 0%,#8b5cf6 100%);box-shadow:0 0 0 4px rgba(99,102,241,0.2)}.timeline-item:not(.active) .timeline-dot{background:var(--light-gray)}.timeline-content h4{font-size:14px;font-weight:700;color:var(--dark);margin-bottom:4px}.timeline-content p{font-size:13px;color:var(--gray)}.section-card{background:white;border-radius:20px;margin-bottom:16px;box-shadow:0 4px 20px rgba(0,0,0,0.08);overflow:hidden;transition:transform 0.2s,box-shadow 0.2s}.section-card:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,0.12)}.section-header{padding:20px 24px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;background:linear-gradient(to right,#fafafa,#fff);border-bottom:1px solid var(--border)}.section-title-wrap{display:flex;align-items:center;gap:14px}.section-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}.section-icon.code{background:#dbeafe}.section-icon.infra{background:#d1fae5}.section-icon.data{background:#fce7f3}.section-icon.know{background:#fef3c7}.section-title{font-size:16px;font-weight:700;color:var(--dark)}.section-count{background:var(--light-gray);color:var(--gray);padding:6px 14px;border-radius:100px;font-size:13px;font-weight:700;transition:all 0.3s}.section-count.complete{background:var(--success);color:white}.section-toggle{width:32px;height:32px;border-radius:8px;background:var(--light-gray);display:flex;align-items:center;justify-content:center;font-size:12px;transition:transform 0.3s}.section-toggle.active{transform:rotate(180deg)}.section-content{display:none;padding:8px}.section-content.active{display:block}.task-item{padding:16px 20px;border-radius:12px;margin-bottom:8px;display:flex;gap:14px;align-items:flex-start;transition:all 0.2s;border:2px solid transparent}.task-item:hover{background:#fafafa}.task-item.checked{background:#f0fdf4;border-color:#bbf7d0}.task-checkbox{width:24px;height:24px;border:2px solid var(--border);border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;transition:all 0.2s}.task-item.checked .task-checkbox{background:var(--success);border-color:var(--success)}.task-item.checked .task-checkbox::after{content:'✓';color:white;font-size:14px;font-weight:700}.task-content{flex:1}.task-text{font-size:14px;color:var(--dark);font-weight:500;line-height:1.5}.task-item.checked .task-text{text-decoration:line-through;opacity:0.6}.task-badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;text-transform:uppercase;margin-left:8px;vertical-align:middle}.task-badge.required{background:#fee2e2;color:#dc2626}.task-badge.optional{background:#f3f4f6;color:var(--gray)}.task-meta{margin-top:12px;display:flex;flex-direction:column;gap:8px}.task-input{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-size:13px;font-family:inherit;transition:border-color 0.2s}.task-input:focus{outline:none;border-color:var(--primary)}.acceptance-card{background:linear-gradient(135deg,#1e1b4b 0%,#312e81 100%);border-radius:24px;padding:28px;color:white;margin-top:24px;margin-bottom:100px}.acceptance-header{display:flex;align-items:center;gap:12px;margin-bottom:24px}.acceptance-header h2{font-size:18px;font-weight:700}.acceptance-item{display:flex;align-items:center;gap:14px;padding:16px;background:rgba(255,255,255,0.1);border-radius:12px;margin-bottom:10px;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);transition:all 0.2s}.acceptance-item:hover{background:rgba(255,255,255,0.15)}.acceptance-item input[type="checkbox"]{width:22px;height:22px;accent-color:var(--success)}.footer{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--border);padding:16px 24px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 -4px 20px rgba(0,0,0,0.1)}.footer-status{display:flex;flex-direction:column}.footer-status strong{font-size:16px;color:var(--dark)}.footer-status span{font-size:12px;color:var(--gray)}.footer-actions{display:flex;gap:10px}.btn{padding:10px 18px;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all 0.2s}.btn-secondary{background:var(--light-gray);color:var(--dark)}.btn-secondary:hover{background:var(--border)}.btn-primary{background:var(--primary);color:white}.btn-primary:hover{background:#4f46e5}.tips-card{background:linear-gradient(135deg,#eff6ff 0%,#dbeafe 100%);border:1px solid #bfdbfe;border-radius:16px;padding:24px;margin-bottom:24px}.tips-card h3{font-size:14px;font-weight:700;color:#1e40af;margin-bottom:12px;display:flex;align-items:center;gap:8px}.tips-card ul{list-style:none;padding:0}.tips-card li{font-size:13px;color:#1e40af;padding:6px 0;padding-left:20px;position:relative}.tips-card li::before{content:'→';position:absolute;left:0;opacity:0.6}@media(max-width:600px){body{padding:12px}.header-card{padding:30px 20px;border-radius:20px}.header-card h1{font-size:24px}.progress-card,.timeline-card,.section-card,.tips-card,.acceptance-card{border-radius:16px;padding:20px}.footer{padding:12px 16px}.btn{padding:8px 14px;font-size:12px}}</style>
 </head>
 <body>
     <div class="container">
-        <div class="header">
-            <h1>🚀 GovEx Phase 1 Deliverables Tracker</h1>
-            <p>Track progress to get your $4,000 Transition Services holdback released</p>
-        </div>
-        
-        <div class="progress-section">
-            <div style="display: flex; justify-content: space-between;">
-                <span style="font-weight: 600;">Overall Progress</span>
-                <span id="progress-text" style="font-weight: bold; color: #28a745;">0%</span>
-            </div>
-            <div class="progress-bar">
-                <div class="progress-fill" id="progress-bar" style="width: 0%">0%</div>
+        <div class="header-card">
+            <div class="header-content">
+                <div class="badge">Phase 1 Active</div>
+                <h1>$4,000 Mission</h1>
+                <p>Complete these deliverables to release your Transition Services holdback</p>
             </div>
         </div>
         
-        <div class="content">
-            <div class="risk-banner">
-                <h3>⚠️ CONTRACT RISK</h3>
-                <p><strong>No "deemed acceptance" clause.</strong> Buyer could delay accepting indefinitely. Document everything in writing.</p>
+        <div class="progress-card">
+            <div class="progress-header">
+                <span class="progress-title">Overall Progress</span>
+                <span class="progress-percent" id="progress-text">0%</span>
             </div>
-            
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progress-bar" style="width:0%"></div>
+            </div>
+            <div class="progress-stats">
+                <div class="stat"><span class="stat-value" id="completed-count">0</span><span class="stat-label">Completed</span></div>
+                <div class="stat"><span class="stat-value" id="remaining-count">17</span><span class="stat-label">Remaining</span></div>
+                <div class="stat"><span class="stat-value" id="acceptance-count">0/4</span><span class="stat-label">Acceptance</span></div>
+            </div>
+        </div>
+        
+        <div class="alert">
+            <div class="alert-icon">⚠️</div>
+            <div class="alert-content">
+                <h3>Contract Risk</h3>
+                <p>No "deemed acceptance" clause in your contract. The Buyer could delay accepting indefinitely. Document everything in writing.</p>
+            </div>
+        </div>
+        
+        <div class="timeline-card">
+            <div class="timeline-header"><h2>📅 Recommended Timeline</h2></div>
             <div class="timeline">
-                <h3>📅 Recommended 2-Week Timeline</h3>
-                <p><strong>Week 1:</strong> Clean code, transfer repos, create secrets doc, export prompts</p>
-                <p><strong>Week 2:</strong> Migrate infrastructure, configure services, data transfer</p>
-                <p><strong>Week 3:</strong> Walkthrough, testing, request formal acceptance</p>
-            </div>
-            
-            <!-- Code & Assets -->
-            <div class="section">
-                <div class="section-header" onclick="toggleSection('code')">
-                    <h2><span>💻</span> 1. Code & Assets Delivery</h2>
-                    <span class="section-count" id="code-count">0/3</span>
+                <div class="timeline-item active">
+                    <div class="timeline-dot">1</div>
+                    <div class="timeline-content"><h4>Week 1: Prep & Handover</h4><p>Clean code, transfer repos, create secrets doc, export prompts</p></div>
                 </div>
-                <div class="section-content" id="code-content">
-                    <div class="checkbox-item" data-id="code-1">
-                        <input type="checkbox" onchange="toggleItem('code-1')">
-                        <div class="item-content">
-                            <div class="item-text">Transfer full GovEx codebase to Buyer-designated repos <span class="badge badge-required">REQUIRED</span></div>
-                            <input type="text" class="doc-input" placeholder="Repo URL / Link..." data-id="code-1-link" onchange="saveState()">
-                            <textarea class="note-input" placeholder="Notes..." data-id="code-1-note" onchange="saveState()"></textarea>
-                        </div>
-                    </div>
-                    <div class="checkbox-item" data-id="code-2">
-                        <input type="checkbox" onchange="toggleItem('code-2')">
-                        <div class="item-content">
-                            <div class="item-text">Export all production prompts and AI configuration <span class="badge badge-required">REQUIRED</span></div>
-                            <input type="text" class="doc-input" placeholder="Document link..." data-id="code-2-link" onchange="saveState()">
-                            <textarea class="note-input" placeholder="Notes..." data-id="code-2-note" onchange="saveState()"></textarea>
-                        </div>
-                    </div>
-                    <div class="checkbox-item" data-id="code-3">
-                        <input type="checkbox" onchange="toggleItem('code-3')">
-                        <div class="item-content">
-                            <div class="item-text">Create secrets handover document (credentials + rotation guide) <span class="badge badge-required">REQUIRED</span></div>
-                            <input type="text" class="doc-input" placeholder="Document link..." data-id="code-3-link" onchange="saveState()">
-                            <textarea class="note-input" placeholder="Notes: services, key locations, rotation steps..." data-id="code-3-note" onchange="saveState()"></textarea>
-                        </div>
-                    </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot">2</div>
+                    <div class="timeline-content"><h4>Week 2: Migration</h4><p>Infrastructure migration, configure services, data transfer</p></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot">3</div>
+                    <div class="timeline-content"><h4>Week 3: Acceptance</h4><p>Walkthrough, testing, request formal acceptance</p></div>
                 </div>
             </div>
-            
-            <!-- Infrastructure -->
-            <div class="section">
-                <div class="section-header" onclick="toggleSection('infra')">
-                    <h2><span>☁️</span> 2. Infrastructure Migration</h2>
-                    <span class="section-count" id="infra-count">0/8</span>
-                </div>
-                <div class="section-content" id="infra-content">
-                    <div class="checkbox-item" data-id="infra-1">
-                        <input type="checkbox" onchange="toggleItem('infra-1')">
-                        <div class="item-content">
-                            <div class="item-text">Backend hosting migration</div>
-                            <input type="text" class="doc-input" placeholder="New hosting URL / config..." data-id="infra-1-link" onchange="saveState()">
-                        </div>
-                    </div>
-                    <div class="checkbox-item" data-id="infra-2">
-                        <input type="checkbox" onchange="toggleItem('infra-2')">
-                        <div class="item-content">
-                            <div class="item-text">Frontend hosting migration</div>
-                            <input type="text" class="doc-input" placeholder="New hosting URL / config..." data-id="infra-2-link" onchange="saveState()">
-                        </div>
-                    </div>
-                    <div class="checkbox-item" data-id="infra-3">
-                        <input type="checkbox" onchange="toggleItem('infra-3')">
-                        <div class="item-content">
-                            <div class="item-text">S3/Document storage migration</div>
-                            <input type="text" class="doc-input" placeholder="Bucket names / config..." data-id="infra-3-link" onchange="saveState()">
-                        </div>
-                    </div>
-                    <div class="checkbox-item" data-id="infra-4">
-                        <input type="checkbox" onchange="toggleItem('infra-4')">
-                        <div class="item-content">
-                            <div class="item-text">Authentication migration (Keycloak or Buyer's IdP)</div>
-                            <input type="text" class="doc-input" placeholder="Auth config..." data-id="infra-4-link" onchange="saveState()">
-                        </div>
-                    </div>
-                    <div class="checkbox-item" data-id="infra-5">
-                        <input type="checkbox" onchange="toggleItem('infra-5')">
-                        <div class="item-content">
-                            <div class="item-text">OpenAI/LLM integration migration</div>
-                            <input type="text" class="doc-input" placeholder="API keys / config..." data-id="infra-5-link" onchange="saveState()">
-                        </div>
-                    </div>
-                    <div class="checkbox-item" data-id="infra-6">
-                        <input type="checkbox" onchange="toggleItem('infra-6')">
-                        <div class="item-content">
-                            <div class="item-text">Stripe client migration</div>
-                            <input type="text" class="doc-input" placeholder="Stripe account details..." data-id="infra-6-link" onchange="saveState()">
-                        </div>
-                    </div>
-                    <div class="checkbox-item" data-id="infra-7">
-                        <input type="checkbox" onchange="toggleItem('infra-7')">
-                        <div class="item-content">
-                            <div class="item-text">Email system migration (Postmark/SMTP)</div>
-                            <input type="text" class="doc-input" placeholder="Email config..." data-id="infra-7-link" onchange="saveState()">
-                        </div>
-                    </div>
-                    <div class="checkbox-item" data-id="infra-8">
-                        <input type="checkbox" onchange="toggleItem('infra-8')">
-                        <div class="item-content">
-                            <div class="item-text">Redis/Database and Cron jobs migration</div>
-                            <input type="text" class="doc-input" placeholder="DB connection / cron config..." data-id="infra-8-link" onchange="saveState()">
-                        </div>
-                    </div>
-                </div>
+        </div>
+        
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection('code')">
+                <div class="section-title-wrap"><div class="section-icon code">💻</div><div class="section-title">Code & Assets</div></div>
+                <div style="display:flex;align-items:center;gap:12px"><span class="section-count" id="code-count">0/3</span><div class="section-toggle" id="code-toggle">▼</div></div>
             </div>
-            
-            <!-- Data Transfer -->
-            <div class="section">
-                <div class="section-header" onclick="toggleSection('data')">
-                    <h2><span>📊</span> 3. Data Transfer</h2>
-                    <span class="section-count" id="data-count">0/3</span>
-                </div>
-                <div class="section-content" id="data-content">
-                    <div class="checkbox-item" data-id="data-1">
-                        <input type="checkbox" onchange="toggleItem('data-1')">
-                        <div class="item-content">
-                            <div class="item-text">Export customer lists, leads, proposal history <span class="badge badge-required">REQUIRED</span></div>
-                            <input type="text" class="doc-input" placeholder="Data export location..." data-id="data-1-link" onchange="saveState()">
-                        </div>
-                    </div>
-                    <div class="checkbox-item" data-id="data-2">
-                        <input type="checkbox" onchange="toggleItem('data-2')">
-                        <div class="item-content">
-                            <div class="item-text">Transfer customer-uploaded documents (legal check) <span class="badge badge-optional">LEGAL</span></div>
-                            <input type="text" class="doc-input" placeholder="Transfer details..." data-id="data-2-link" onchange="saveState()">
-                            <textarea class="note-input" placeholder="Verify legal transferability..." data-id="data-2-note" onchange="saveState()"></textarea>
-                        </div>
-                    </div>
-                    <div class="checkbox-item" data-id="data-3">
-                        <input type="checkbox" onchange="toggleItem('data-3')">
-                        <div class="item-content">
-                            <div class="item-text">Migrate usage limits and company context data <span class="badge badge-required">REQUIRED</span></div>
-                            <input type="text" class="doc-input" placeholder="Data location..." data-id="data-3-link" onchange="saveState()">
-                        </div>
-                    </div>
-                </div>
+            <div class="section-content active" id="code-content">
+                <div class="task-item" data-id="code-1" onclick="toggleTask('code-1')"><div class="task-checkbox"></div><div class="task-content"><div class="task-text">Transfer full GovEx codebase to Buyer-designated repos<span class="task-badge required">Required</span></div><div class="task-meta"><input type="text" class="task-input" placeholder="Repo URL / Link..." data-id="code-1-link" onclick="event.stopPropagation()" onchange="saveState()"><textarea class="task-input" placeholder="Notes: Which repos, branches included..." data-id="code-1-note" onclick="event.stopPropagation()" onchange="saveState()"></textarea></div></div></div>
+                <div class="task-item" data-id="code-2" onclick="toggleTask('code-2')"><div class="task-checkbox"></div><div class="task-content"><div class="task-text">Export all production prompts and AI configuration<span class="task-badge required">Required</span></div><div class="task-meta"><input type="text" class="task-input" placeholder="Document link..." data-id="code-2-link" onclick="event.stopPropagation()" onchange="saveState()"><textarea class="task-input" placeholder="Notes: File format, location..." data-id="code-2-note" onclick="event.stopPropagation()" onchange="saveState()"></textarea></div></div></div>
+                <div class="task-item" data-id="code-3" onclick="toggleTask('code-3')"><div class="task-checkbox"></div><div class="task-content"><div class="task-text">Create secrets handover document<span class="task-badge required">Required</span></div><div class="task-meta"><input type="text" class="task-input" placeholder="Document link..." data-id="code-3-link" onclick="event.stopPropagation()" onchange="saveState()"><textarea class="task-input" placeholder="Services, key locations, rotation steps..." data-id="code-3-note" onclick="event.stopPropagation()" onchange="saveState()"></textarea></div></div></div>
             </div>
-            
-            <!-- Knowledge Transfer -->
-            <div class="section">
-                <div class="section-header" onclick="toggleSection('know')">
-                    <h2><span>📚</span> 4. Knowledge Transfer</h2>
-                    <span class="section-count" id="know-count">0/3</span>
-                </div>
-                <div class="section-content" id="know-content">
-                    <div class="checkbox-item" data-id="know-1">
-                        <input type="checkbox" onchange="toggleItem('know-1')">
-                        <div class="item-content">
-                            <div class="item-text">Deliver internal documentation (architecture, setup guides, runbooks) <span class="badge badge-required">REQUIRED</span></div>
-                            <input type="text" class="doc-input" placeholder="Documentation links..." data-id="know-1-link" onchange="saveState()">
-                        </div>
-                    </div>
-                    <div class="checkbox-item" data-id="know-2">
-                        <input type="checkbox" onchange="toggleItem('know-2')">
-                        <div class="item-content">
-                            <div class="item-text">Record walkthrough of end-to-end proposal generation <span class="badge badge-required">REQUIRED</span></div>
-                            <input type="text" class="doc-input" placeholder="Video link (Loom, Drive, etc.)..." data-id="know-2-link" onchange="saveState()">
-                        </div>
-                    </div>
-                    <div class="checkbox-item" data-id="know-3">
-                        <input type="checkbox" onchange="toggleItem('know-3')">
-                        <div class="item-content">
-                            <div class="item-text">Live demo / Q&A session with Buyer's team <span class="badge badge-optional">OPTIONAL</span></div>
-                            <input type="text" class="doc-input" placeholder="Meeting notes / recording..." data-id="know-3-link" onchange="saveState()">
-                        </div>
-                    </div>
-                </div>
+        </div>
+        
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection('infra')">
+                <div class="section-title-wrap"><div class="section-icon infra">☁️</div><div class="section-title">Infrastructure Migration</div></div>
+                <div style="display:flex;align-items:center;gap:12px"><span class="section-count" id="infra-count">0/8</span><div class="section-toggle" id="infra-toggle">▼</div></div>
             </div>
-            
-            <!-- Acceptance -->
-            <div class="acceptance-section">
-                <h2>✅ Acceptance Criteria (All Must Pass for $4K Release)</h2>
-                <div class="acceptance-item">
-                    <input type="checkbox" id="accept-1" onchange="updateProgress()">
-                    <span>Buyer can log in to the system</span>
-                </div>
-                <div class="acceptance-item">
-                    <input type="checkbox" id="accept-2" onchange="updateProgress()">
-                    <span>Buyer can upload documents</span>
-                </div>
-                <div class="acceptance-item">
-                    <input type="checkbox" id="accept-3" onchange="updateProgress()">
-                    <span>Buyer can generate and export a full proposal on their infrastructure</span>
-                </div>
-                <div class="acceptance-item">
-                    <input type="checkbox" id="accept-4" onchange="updateProgress()">
-                    <span>No dependency on your accounts for core functionality</span>
-                </div>
+            <div class="section-content active" id="infra-content">
+                <div class="task-item" data-id="infra-1" onclick="toggleTask('infra-1')"><div class="task-checkbox"></div><div class="task-content"><div class="task-text">Backend hosting migration</div><div class="task-meta"><input type="text" class="task-input" placeholder="Hosting URL / config..." data-id="infra-1-link" onclick="event.stopPropagation()" onchange="saveState()"></div></div></div>
+                <div class="task-item" data-id="infra-2" onclick="toggleTask('infra-2')"><div class="task-checkbox"></div><div class="task-content"><div class="task-text">Frontend hosting migration</div><div class="task-meta"><input type="text" class="task-input" placeholder="Hosting URL / config..." data-id="infra-2-link" onclick="event.stopPropagation()" onchange="saveState()"></div></div></div>
+                <div class="task-item" data-id="infra-3" onclick="toggleTask('infra-3')"><div class="task-checkbox"></div><div class="task-content"><div class="task-text">S3/Document storage migration</div><div class="task-meta"><input type="text" class="task-input" placeholder="Bucket names / config..." data-id="infra-3-link" onclick="event.stopPropagation()" onchange="saveState()"></div></div></div>
+                <div class="task-item" data-id="infra-4" onclick="toggleTask('infra-4')"><div class="task-checkbox"></div><div class="task-content"><div class="task-text">Authentication migration (Keycloak or IdP)</div><div class="task-meta"><input type="text" class="task-input" placeholder="Auth config..." data-id="infra-4-link" onclick="event.stopPropagation()" onchange="saveState()"></div></div></div>
+                <div class="task-item" data-id="infra-5" onclick="toggleTask('infra-5')"><div class="task-checkbox"></div><div class="task-content"><div class="task-text">OpenAI/LLM integration migration</div><div class="task-meta"><input type="text" class="task-input" placeholder="API keys / config..." data-id="infra-5-link" onclick="event.stopPropagation()" onchange="saveState()"></div></div></div>
+                <div class="task-item" data-id="infra-6" onclick="toggleTask('infra-6')"><div class="task-checkbox"></div><div class="task-content"><div class="task-text">Stripe client migration</div><div class="task-meta"><input type="text" class="task-input" placeholder="Stripe account details..." data-id="infra-6-link" onclick="event.stopPropagation()" onchange="saveState()"></div></div></div>
+                <div class="task-item" data-id="infra-7" onclick="toggleTask('infra-7')"><div class="task-checkbox"></div><div class="task-content"><div class="task-text">Email system migration (Postmark/SMTP)</div><div class="task-meta"><input type="text" class="task-input" placeholder="Email config..." data-id="infra-7-link" onclick="event.stopPropagation()" onchange="saveState()"></div></div></div>
+                <div class="task-item" data-id="infra-8" onclick="toggleTask('infra-8')"><div class="task-checkbox"></div><div class="task-content"><div class="task-text">Redis/Database and Cron jobs migration</div><div class="task-meta"><input type="text" class="task-input" placeholder="DB connection / cron config..." data-id="infra-8-link" onclick="event.stopPropagation()" onchange="saveState()"></div></div></div>
             </div>
-            
-            <div style="margin-top: 30px; padding: 20px; background: #e7f3ff; border-radius: 8px; border-left: 4px solid #0066cc;">
-                <h3 style="color: #0066cc; margin-bottom: 10px;">💡 Pro Tips</h3>
-                <ul style="padding-left: 20px; line-height: 1.8;">
-                    <li>Document everything with timestamps and email confirmations</li>
-                    <li>Get written acknowledgment after each major delivery</li>
-                    <li>Push for formal acceptance letter once all criteria are met</li>
-                    <li>Keep copies of all transferred repos and data exports</li>
-                </ul>
+        </div>
+        
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection('data')">
+                <div class="section-title-wrap"><div class="section-icon data">📊</div><div class="section-title">Data Transfer</div></div>
+                <div style="display:flex;align-items:center;gap:12px"><span class="section-count" id="data-count">0/3</span><div class="section-toggle" id="data-toggle">▼</div></div>
             </div>
+            <div class="section-content active" id="data-content">
+                <div class="task-item" data-id="data-1" onclick="toggleTask('data-1')"><div class="task-checkbox"></div><div class="task-content"><div class="task-text">Export customer lists, leads, proposal history<span class="task-badge required">Required</span></div><div class="task-meta"><input type="text" class="task-input" placeholder="Data export location..." data-id="data-1-link" onclick="event.stopPropagation()" onchange="saveState()"></div></div></div>
+                <div class="task-item" data-id="data-2" onclick="toggleTask('data-2')"><div class="task-checkbox"></div><div class="task-content"><div class="task-text">Transfer customer-uploaded documents (legal check)<span class="task-badge optional">LEGAL</span></div><div class="task-meta"><input type="text" class="task-input" placeholder="Transfer details..." data-id="data-2-link" onclick="event.stopPropagation()" onchange="saveState()"><textarea class="task-input" placeholder="Verify legal transferability..." data-id="data-2-note" onclick="event.stopPropagation()" onchange="saveState()"></textarea></div></div></div>
+                <div class="task-item" data-id="data-3" onclick="toggleTask('data-3')"><div class="task-checkbox"></div><div class="task-content"><div class="task-text">Migrate usage limits and company context data<span class="task-badge required">Required</span></div><div class="task-meta"><input type="text" class="task-input" placeholder="Data location..." data-id="data-3-link" onclick="event.stopPropagation()" onchange="saveState()"></div></div></div>
+            </div>
+        </div>
+        
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection('know')">
+                <div class="section-title-wrap"><div class="section-icon know">📚</div><div class="section-title">Knowledge Transfer</div></div>
+                <div style="display:flex;align-items:center;gap:12px"><span class="section-count" id="know-count">0/3</span><div class="section-toggle" id="know-toggle">▼</div></div>
+            </div>
+            <div class="section-content active" id="know-content">
+                <div class="task-item" data-id="know-1" onclick="toggleTask('know-1')"><div class="task-checkbox"></div><div class="task-content"><div class="task-text">Deliver internal documentation (architecture, setup guides, runbooks)<span class="task-badge required">Required</span></div><div class="task-meta"><input type="text" class="task-input" placeholder="Documentation links..." data-id="know-1-link" onclick="event.stopPropagation()" onchange="saveState()"></div></div></div>
+                <div class="task-item" data-id="know-2" onclick="toggleTask('know-2')"><div class="task-checkbox"></div><div class="task-content"><div class="task-text">Record walkthrough of end-to-end proposal generation<span class="task-badge required">Required</span></div><div class="task-meta"><input type="text" class="task-input" placeholder="Video link (Loom, Drive, etc.)..." data-id="know-2-link" onclick="event.stopPropagation()" onchange="saveState()"></div></div></div>
+                <div class="task-item" data-id="know-3" onclick="toggleTask('know-3')"><div class="task-checkbox"></div><div class="task-content"><div class="task-text">Live demo / Q&A session with Buyer's team<span class="task-badge optional">Optional</span></div><div class="task-meta"><input type="text" class="task-input" placeholder="Meeting notes / recording..." data-id="know-3-link" onclick="event.stopPropagation()" onchange="saveState()"></div></div></div>
+            </div>
+        </div>
+        
+        <div class="acceptance-card">
+            <div class="acceptance-header"><h2>✅ Acceptance Criteria (All Must Pass for $4K Release)</h2></div>
+            <div class="acceptance-item"><input type="checkbox" id="accept-1" onchange="updateProgress()"><span>Buyer can log in to the system</span></div>
+            <div class="acceptance-item"><input type="checkbox" id="accept-2" onchange="updateProgress()"><span>Buyer can upload documents</span></div>
+            <div class="acceptance-item"><input type="checkbox" id="accept-3" onchange="updateProgress()"><span>Buyer can generate and export a full proposal on their infrastructure</span></div>
+            <div class="acceptance-item"><input type="checkbox" id="accept-4" onchange="updateProgress()"><span>No dependency on your accounts for core functionality</span></div>
+        </div>
+        
+        <div class="tips-card">
+            <h3>💡 Pro Tips</h3>
+            <ul><li>Document everything with timestamps and email confirmations</li><li>Get written acknowledgment after each major delivery</li><li>Push for formal acceptance letter once all criteria are met</li><li>Keep copies of all transferred repos and data exports</li></ul>
         </div>
     </div>
     
-    <div class="status-bar">
-        <span id="status-text">0 of 17 items complete</span>
-        <div>
-            <button class="btn btn-secondary" onclick="exportData()">📥 Export</button>
-            <button class="btn btn-primary" onclick="resetAll()">🔄 Reset</button>
-        </div>
+    <div class="footer">
+        <div class="footer-status"><strong id="footer-count">0 of 17 items complete</strong><span>Auto-saves to browser</span></div>
+        <div class="footer-actions"><button class="btn btn-secondary" onclick="exportData()">📥 Export</button><button class="btn btn-primary" onclick="resetAll()">🔄 Reset</button></div>
     </div>
     
     <script>
-        let checklistData = JSON.parse(localStorage.getItem('govexChecklist')) || {};
-        
-        function loadState() {
-            Object.keys(checklistData).forEach(id => {
-                const item = checklistData[id];
-                const checkbox = document.querySelector(`[data-id="${id}"] input[type="checkbox"]`);
-                if (checkbox && item.checked) {
-                    checkbox.checked = true;
-                    document.querySelector(`[data-id="${id}"]`).classList.add('checked');
-                }
-                const linkInput = document.querySelector(`[data-id="${id}-link"]`);
-                if (linkInput && item.link) linkInput.value = item.link;
-                const noteInput = document.querySelector(`[data-id="${id}-note"]`);
-                if (noteInput && item.note) noteInput.value = item.note;
-            });
-            for (let i = 1; i <= 4; i++) {
-                const saved = localStorage.getItem(`accept-${i}`);
-                if (saved === 'true') document.getElementById(`accept-${i}`).checked = true;
-            }
-            updateProgress();
-        }
-        
-        function toggleItem(id) {
-            const item = document.querySelector(`[data-id="${id}"]`);
-            const checkbox = item.querySelector('input[type="checkbox"]');
-            item.classList.toggle('checked', checkbox.checked);
-            saveState();
-            updateProgress();
-        }
-        
-        function saveState() {
-            document.querySelectorAll('.checkbox-item').forEach(item => {
-                const id = item.getAttribute('data-id');
-                const checkbox = item.querySelector('input[type="checkbox"]');
-                const linkInput = document.querySelector(`[data-id="${id}-link"]`);
-                const noteInput = document.querySelector(`[data-id="${id}-note"]`);
-                checklistData[id] = {
-                    checked: checkbox.checked,
-                    link: linkInput ? linkInput.value : '',
-                    note: noteInput ? noteInput.value : ''
-                };
-            });
-            localStorage.setItem('govexChecklist', JSON.stringify(checklistData));
-            for (let i = 1; i <= 4; i++) {
-                localStorage.setItem(`accept-${i}`, document.getElementById(`accept-${i}`).checked);
-            }
-        }
-        
-        function updateProgress() {
-            const total = document.querySelectorAll('.checkbox-item').length;
-            const checked = document.querySelectorAll('.checkbox-item input[type="checkbox"]:checked').length;
-            const pct = Math.round((checked / total) * 100);
-            
-            document.getElementById('progress-bar').style.width = pct + '%';
-            document.getElementById('progress-bar').textContent = pct + '%';
-            document.getElementById('progress-text').textContent = pct + '%';
-            document.getElementById('status-text').textContent = `${checked} of ${total} items complete`;
-            
-            ['code','infra','data','know'].forEach((sec, idx) => {
-                const totals = [3,8,3,3];
-                const checkedSec = document.querySelectorAll(`#${sec}-content .checkbox-item input[type="checkbox"]:checked`).length;
-                const el = document.getElementById(`${sec}-count`);
-                el.textContent = `${checkedSec}/${totals[idx]}`;
-                el.classList.toggle('complete', checkedSec === totals[idx]);
-            });
-            saveState();
-        }
-        
-        function toggleSection(id) {
-            const content = document.getElementById(`${id}-content`);
-            content.style.display = content.style.display === 'none' ? 'block' : 'none';
-        }
-        
-        function exportData() {
-            const data = {
-                checklist: checklistData,
-                acceptance: {
-                    login: document.getElementById('accept-1').checked,
-                    upload: document.getElementById('accept-2').checked,
-                    generate: document.getElementById('accept-3').checked,
-                    independent: document.getElementById('accept-4').checked
-                },
-                exportedAt: new Date().toISOString()
-            };
-            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `govex-phase1-${new Date().toISOString().split('T')[0]}.json`;
-            a.click();
-            URL.revokeObjectURL(url);
-        }
-        
-        function resetAll() {
-            if (confirm('Reset all progress?')) {
-                localStorage.removeItem('govexChecklist');
-                for (let i = 1; i <= 4; i++) localStorage.removeItem(`accept-${i}`);
-                location.reload();
-            }
-        }
-        
-        window.onload = loadState;
+        let checklistData=JSON.parse(localStorage.getItem('govexChecklist'))||{};
+        function loadState(){Object.keys(checklistData).forEach(id=>{const item=checklistData[id];const el=document.querySelector(`[data-id="${id}"]`);if(el&&item.checked){el.classList.add('checked');el.querySelector('.task-checkbox').style.background='var(--success)';el.querySelector('.task-checkbox').style.borderColor='var(--success)';el.querySelector('.task-checkbox').innerHTML='✓'}const link=document.querySelector(`[data-id="${id}-link"]`);if(link&&item.link)link.value=item.link;const note=document.querySelector(`[data-id="${id}-note"]`);if(note&&item.note)note.value=item.note});for(let i=1;i<=4;i++){const saved=localStorage.getItem(`accept-${i}`);if(saved==='true')document.getElementById(`accept-${i}`).checked=true}updateProgress()}
+        function toggleTask(id){const item=document.querySelector(`[data-id="${id}"]`);item.classList.toggle('checked');const cb=item.querySelector('.task-checkbox');if(item.classList.contains('checked')){cb.style.background='var(--success)';cb.style.borderColor='var(--success)';cb.innerHTML='✓'}else{cb.style.background='transparent';cb.style.borderColor='var(--border)';cb.innerHTML=''}saveState();updateProgress()}
+        function saveState(){document.querySelectorAll('.task-item').forEach(item=>{const id=item.getAttribute('data-id');const link=document.querySelector(`[data-id="${id}-link"]`),note=document.querySelector(`[data-id="${id}-note"]`);checklistData[id]={checked:item.classList.contains('checked'),link:link?link.value:'',note:note?note.value:''}});localStorage.setItem('govexChecklist',JSON.stringify(checklistData));for(let i=1;i<=4;i++)localStorage.setItem(`accept-${i}`,document.getElementById(`accept-${i}`).checked)}
+        function updateProgress(){const total=document.querySelectorAll('.task-item').length;const checked=document.querySelectorAll('.task-item.checked').length;const pct=Math.round((checked/total)*100);document.getElementById('progress-bar').style.width=pct+'%';document.getElementById('progress-text').textContent=pct+'%';document.getElementById('completed-count').textContent=checked;document.getElementById('remaining-count').textContent=total-checked;document.getElementById('footer-count').textContent=`${checked} of ${total} items complete`;const acc=document.querySelectorAll('.acceptance-item input:checked').length;document.getElementById('acceptance-count').textContent=`${acc}/4`;['code','infra','data','know'].forEach((sec,idx)=>{const totals=[3,8,3,3];const c=document.querySelectorAll(`#${sec}-content .task-item.checked`).length;const el=document.getElementById(`${sec}-count`);el.textContent=`${c}/${totals[idx]}`;el.classList.toggle('complete',c===totals[idx])});saveState()}
+        function toggleSection(id){const content=document.getElementById(`${id}-content`);const toggle=document.getElementById(`${id}-toggle`);content.classList.toggle('active');toggle.classList.toggle('active')}
+        function exportData(){const data={checklist:checklistData,acceptance:{login:document.getElementById('accept-1').checked,upload:document.getElementById('accept-2').checked,generate:document.getElementById('accept-3').checked,independent:document.getElementById('accept-4').checked},exportedAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`govex-phase1-${new Date().toISOString().split('T')[0]}.json`;a.click();URL.revokeObjectURL(url)}
+        function resetAll(){if(confirm('Reset all progress?')){localStorage.removeItem('govexChecklist');for(let i=1;i<=4;i++)localStorage.removeItem(`accept-${i}`);location.reload()}}
+        window.onload=loadState;
     </script>
 </body>
 </html>
